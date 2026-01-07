@@ -44,4 +44,30 @@ const getPhoneById = async (req,res) => {
   }
 }
 
-module.exports = { smartphoneCreate,getPhone ,getPhoneById}
+const deletePhone = async (req,res) =>{
+  const getId = req.params.id;
+  try {
+    const deletedPhone = await smartphoneModel.findByIdAndDelete(getId)
+    res.json("deleted successFully")
+  } catch (error) {
+    return res.status(500).json("unable to delete")
+    console.log("unable to delete");
+    
+  }
+}
+
+const updatePhone = async (req,res) =>{
+  const getId = req.params.id;
+  const { Name, Price, Display, RAM } = req.body;
+
+  try {
+    const updatedPhone = await smartphoneModel.findByIdAndUpdate(getId,{Name, Price, Display, RAM },{ new : true })
+    res.json(updatedPhone)
+  } catch (error) {
+    return res.status(500).json("unable to update")
+    console.log("unable to update");
+    
+  }
+
+}
+module.exports = { smartphoneCreate, getPhone ,getPhoneById, deletePhone, updatePhone}
