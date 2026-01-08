@@ -1,5 +1,9 @@
 const express = require("express");
-const { smartphoneCreate, getPhone, getPhoneById, deletePhone, updatePhone } = require("../Controller/smartphoneControl");
+const { smartphoneCreate,
+    getPhone,
+    getPhoneById,
+    deletePhone,
+    updatePhone } = require("../Controller/smartphoneControl");
 
 
 const router = express.Router();
