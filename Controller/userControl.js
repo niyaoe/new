@@ -25,10 +25,7 @@ const userCreate = async (req, res) => {
       res.json({ status: false, error: {} });
       return res.status(500).json("issue warranted");
     }
-
   }
-
-
 };
 
 const getUser = async (req, res) => {
@@ -79,25 +76,26 @@ const userUpdate = async (req, res) => {
 
 const Login = async (req, res) => {
 
-  const {Email , Password} = req.body
+  const { Email, Password } = req.body
 
-  const userDetails = await userModel.findOne({Email})
+  const userDetails = await userModel.findOne({ Email })
 
-  if(!userDetails){
+  if (!userDetails) {
     return res.status(409).json("invalid username")
   }
 
-  const isPasswordValid = await bcrypt.compare(Password,userDetails.Password)
+  const isPasswordValid = await bcrypt.compare(Password, userDetails.Password)
 
-  if(!isPasswordValid){
+  if (!isPasswordValid) {
     return res.status(401).send("incorrect Password")
   }
 
   res.json({
-    Email:userDetails.Email,
-    Password:userDetails.Password
+    _Id: userDetails._id,
+    Email: userDetails.Email,
+    Password: userDetails.Password
   })
 
 }
 
-module.exports = { userCreate, getUser, deleteUser, getUserById, userUpdate ,Login };
+module.exports = { userCreate, getUser, deleteUser, getUserById, userUpdate, Login };
