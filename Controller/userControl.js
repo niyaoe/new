@@ -90,11 +90,17 @@ const Login = async (req, res) => {
     return res.status(401).send("incorrect Password")
   }
 
-  res.json({
+  // res.json({
+    // _Id: userDetails._id,
+    // Email: userDetails.Email,
+    // Password: userDetails.Password
+  // })
+
+  res.json({user:{
     _Id: userDetails._id,
     Email: userDetails.Email,
     Password: userDetails.Password
-  })
+  }})
 
 }
 
